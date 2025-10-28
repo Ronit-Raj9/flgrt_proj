@@ -1,0 +1,70 @@
+# Cloud Run service configuration for Backend
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: flagright-backend
+  labels:
+    cloud.googleapis.com/location: us-central1
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: '1'
+        autoscaling.knative.dev/maxScale: '10'
+        run.googleapis.com/cpu-throttling: 'false'
+        run.googleapis.com/startup-cpu-boost: 'true'
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+      - image: gcr.io/PROJECT_ID/flagright-backend:latest
+        ports:
+        - name: http1
+          containerPort: 5000
+        env:
+        - name: PORT
+          value: '5000'
+        - name: NODE_ENV
+          value: 'production'
+        - name: NEO4J_URI
+          valueFrom:
+            secretKeyRef:
+              name: neo4j-uri
+              key: latest
+        - name: NEO4J_USER
+          valueFrom:
+            secretKeyRef:
+              name: neo4j-user
+              key: latest
+        - name: NEO4J_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: neo4j-password
+              key: latest
+        - name: FLAGRIGHT_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: flagright-api-key
+              key: latest
+        - name: FLAGRIGHT_API_URL
+          value: 'https://api.flagright.com'
+        resources:
+          limits:
+            cpu: '2'
+            memory: 2Gi
+          requests:
+            cpu: '1'
+            memory: 512Mi
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          failureThreshold: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 10

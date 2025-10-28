@@ -1,0 +1,5 @@
+# This file is for the gcp directory itself
+*.txt
+*.sh
+*.yaml
+.gcloudignore

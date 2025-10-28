@@ -1,0 +1,17 @@
+# This file specifies files that are *not* uploaded to Google Cloud
+# using gcloud. It follows the same syntax as .gitignore
+
+.gcloudignore
+.git
+.gitignore
+node_modules
+npm-debug.log
+*.md
+.env
+.env.local
+.dockerignore
+docker-compose.yml
+start-docker.sh
+stop-docker.sh
+DOCKER_*.txt
+QUICK_START.txt

@@ -1,0 +1,5 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'gcr.io/gitmesh-475518/flagright-frontend:latest', '-f', 'Dockerfile.gcp', '.']
+images:
+- 'gcr.io/gitmesh-475518/flagright-frontend:latest'
